@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #0c0f24;
+  --navy-900: #0f1f3d;
+  --navy-800: #16224a;
+  --navy-700: #22264b;
+  --amber: #f7a026;
+  --gold: #f0c040;
+  --red: #d63c2a;
+  --green: #46c98e;
+  --cream: #f4f5f7;
+  --slate: #8b96b8;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--navy-950);
+  color: var(--cream);
+  font-family:
+    -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-bebas {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-tech {
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo,
+    "Microsoft YaHei", monospace;
+  letter-spacing: 0.06em;
+}
+
+/* dotted grid texture (inline SVG data URI, 8px grid / 1px dot) */
+.dots-navy {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='1' cy='1' r='1' fill='%23263367'/></svg>");
+}
+.dots-dim {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='1' cy='1' r='1' fill='%231a2750'/></svg>");
+}
+
+/* entrances */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-fadeup {
+  animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anim-fadein {
+  animation: fadeIn 0.24s ease-out both;
+}
+
+/* shutter flash */
+@keyframes flashOut {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.anim-flash {
+  animation: flashOut 0.28s ease-out both;
+}
+
+/* scanline sweeps vertically (transform only) */
+@keyframes scanSweep {
+  from {
+    transform: translateY(-140px);
+  }
+  to {
+    transform: translateY(140px);
+  }
+}
+.anim-scan {
+  animation: scanSweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+/* grid loader: per-cell pulse with random-ish delays */
+@keyframes cellPulse {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+.cell-pulse {
+  animation: cellPulse 0.8s ease-in-out infinite alternate;
+}
+
+/* toast */
+@keyframes toastUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.anim-toast {
+  animation: toastUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fadeup,
+  .anim-fadein,
+  .anim-flash,
+  .anim-toast {
+    animation: none;
+  }
+  .anim-scan,
+  .cell-pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+}
